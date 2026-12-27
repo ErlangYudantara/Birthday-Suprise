@@ -1,9 +1,9 @@
 import { useState } from 'react'
 export function Photo({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   const [bad, setBad] = useState(false)
-  return bad
-    ? <div role="img" aria-label={alt} className={`bg-blush grid place-items-center p-3 text-xs text-center ${className}`}>{src}</div>
-    : <img src={src} alt={alt} loading="lazy" onError={() => setBad(true)} className={`object-cover ${className}`} />
+  return bad || !src
+    ? <div role="img" aria-label={alt} className={`bg-blush grid place-items-center p-3 text-xs text-center ${className}`}>{alt}</div>
+    : <img src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setBad(true)} className={`object-cover ${className}`} />
 }
 export default function PhotoCard({ src, caption, ratio = 'aspect-[4/5]', className = '' }: { src: string; caption: string; ratio?: string; className?: string }) {
   return <figure className={`bg-white p-3 shadow-lg shadow-brown/10 ${className}`}>

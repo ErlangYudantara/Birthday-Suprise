@@ -1,8 +1,9 @@
+import { images } from './images'
 // GANTI semua teks bertanda [..] dengan cerita asli kalian
 export const personal = {
   name: 'Rika Dewi Sartika',
-  photo: '/images/profile/main.jpg',
-  smallPhoto: '/images/profile/small.jpg',
+  photo: images.main,
+  smallPhoto: images.small,
   intro: '[Perkenalan singkat tentang dia]',
   story: '[Kenapa dia spesial buat kamu]',
   message: '[Pesan pribadi]',

@@ -1,2 +1,3 @@
+import { images } from './images'
 export type Memory = { image: string; caption: string; date?: string; description?: string }
-export const memories: Memory[] = [1, 2, 3, 4, 5, 6].map(n => ({ image: `/images/memories/${n}.jpg`, caption: `[Caption foto ${n}]` }))
+export const memories: Memory[] = images.memories.map((image, i) => ({ image, caption: `[Caption foto ${i + 1}]` }))

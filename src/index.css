@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@theme{--color-soft:#F8E8ED;--color-blush:#F2C9D4;--color-rose:#D98FA5;--color-cream:#FFF9F5;--color-brown:#6D4B55;--color-lavender:#DCD5F2;--color-mint:#D9E9D8;--color-nick:#E9A16D;
+--font-serif:"Cormorant Garamond",serif;--font-sans:"DM Sans",sans-serif;--font-hand:"Caveat",cursive}
+body{@apply bg-soft text-brown font-sans overflow-x-hidden}
+h1,h2{@apply font-serif font-medium leading-none}
+h1{@apply text-5xl md:text-7xl mb-6}
+h2{@apply text-3xl mb-4}
+:focus-visible{outline:2px solid var(--color-brown);outline-offset:3px}
+.btn{@apply inline-block bg-brown text-white px-7 py-3.5 rounded cursor-pointer}

@@ -20,8 +20,8 @@ export const images = {
     drive('https://drive.google.com/file/d/1LE--uEV8p6VZ4VHOkNZCEZOsJjIBNyEW/view'),
     drive('https://drive.google.com/file/d/1L1Pyii4YNIw-80tSeMOPZ-VuOpZGXcxP/view'),
   ],
- 
+  secret: drive('https://drive.google.com/file/d/1YAb41dKJgkjyMtfHJz_pgMcw9E0r2xb9/view'),
   lotso: drive('https://drive.google.com/file/d/1h5t-OCtSdYASPHDU91uWnNPHDwFPybWU/view'),
-  nick: drive(''),
-  judy: drive(''),
+  nick: drive('https://drive.google.com/file/d/1BgSX0jRrzLD5brZdrqVjQlMRoPZOHiGU/view'),
+  judy: drive('https://drive.google.com/file/d/1YCgJTG2wNucJWhYW12_zT4RImQlEAXqe/view'),
 }

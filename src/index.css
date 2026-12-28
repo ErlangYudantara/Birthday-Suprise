@@ -15,8 +15,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:
   radial-gradient(40% 40% at 95% 100%,#f6cfb4 0%,transparent 70%),
   linear-gradient(150deg,#fbe9ee 0%,#f3d3e8 50%,#ddcaf2 100%)}
 /* bintik halus */
-body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.12;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.float{animation:float 6s ease-in-out infinite}
+@media (min-width:768px){.float{animation:float 6s ease-in-out infinite}}
 @keyframes float{50%{translate:0 -10px}}
 @media (prefers-reduced-motion:reduce){.float{animation:none}}

@@ -3,6 +3,22 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import PhotoCard, { Photo } from '../components/PhotoCard'
 import Character from '../components/CharacterDecoration'
 import { memories } from '../data/memories'
+
+// potongan tali di atas satu foto; potongan yang bersebelahan tersambung
+function Rope() {
+  return (
+    <span aria-hidden className="pointer-events-none absolute z-10 -top-4 left-1/2 -translate-x-1/2 h-8 w-[calc(100%+1rem)] md:w-[calc(100%+1.5rem)]">
+      <svg viewBox="0 0 100 32" preserveAspectRatio="none" className="h-full w-full overflow-visible" fill="none">
+        <path d="M0 26 Q25 26 50 10 Q75 26 100 26" stroke="#a9708f" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+        <path d="M0 26 Q25 26 50 10 Q75 26 100 26" stroke="#f6d3e6" strokeWidth="1.5" strokeDasharray="4 5" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <svg viewBox="0 0 24 24" className="absolute left-1/2 -top-0.5 h-6 w-6 -translate-x-1/2 drop-shadow">
+        <path d="M12 21C5 16 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 8-10 13Z" fill="#d1549e" stroke="#fff" strokeWidth="1.5" />
+      </svg>
+    </span>
+  )
+}
+
 export default function Memories() {
   const [i, setI] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -14,9 +30,10 @@ export default function Memories() {
   const m = memories[i]
   return <>
     <h1>Our memories</h1>
-    <div className="columns-2 md:columns-3 gap-6">{memories.map((x, n) =>
-      <button key={n} onClick={() => { setI(n); dialog.current?.showModal() }} className="block w-full mb-6 break-inside-avoid text-left cursor-pointer">
-        <PhotoCard src={x.image} caption={x.caption} ratio={n % 3 ? 'aspect-square' : 'aspect-[3/4]'} className={n % 2 ? 'rotate-2' : '-rotate-2'} />
+    <div className="mx-auto max-w-4xl grid grid-cols-2 md:grid-cols-4 items-start gap-x-4 md:gap-x-6 gap-y-10 pt-4 mb-8">{memories.map((x, n) =>
+      <button key={n} onClick={() => { setI(n); dialog.current?.showModal() }} className="relative block w-full min-w-0 text-left cursor-pointer">
+        <Rope />
+        <PhotoCard src={x.image} caption={x.caption} ratio="aspect-[4/5]" className={`!p-2 [&_figcaption]:!text-lg [&_figcaption]:!pt-2 ${n % 2 ? 'rotate-2' : '-rotate-2'}`} />
       </button>)}</div>
     <div className="flex justify-end gap-4"><Character who="judy" /><Character who="nick" /></div>
     <dialog ref={dialog} className="m-auto w-[min(92vw,36rem)] bg-white text-brown p-4 backdrop:bg-brown/80">

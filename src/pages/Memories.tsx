@@ -29,13 +29,26 @@ export default function Memories() {
   }, [])
   const m = memories[i]
   return <>
-    <h1>Our memories</h1>
+    <div className="flex justify-between items-end gap-4">
+      <h1>Our memories</h1>
+      <div className="[&>*]:!w-24 md:[&>*]:!w-36"><Character who="nick" /></div>
+    </div>
     <div className="mx-auto max-w-4xl grid grid-cols-2 md:grid-cols-4 items-start gap-x-4 md:gap-x-6 gap-y-10 pt-4 mb-8">{memories.map((x, n) =>
       <button key={n} onClick={() => { setI(n); dialog.current?.showModal() }} className="relative block w-full min-w-0 text-left cursor-pointer">
         <Rope />
         <PhotoCard src={x.image} caption={x.caption} ratio="aspect-[4/5]" className={`!p-2 [&_figcaption]:!text-lg [&_figcaption]:!pt-2 ${n % 2 ? 'rotate-2' : '-rotate-2'}`} />
-      </button>)}</div>
-    <div className="flex justify-end gap-4"><Character who="judy" /><Character who="nick" /></div>
+      </button>)}
+      {/* polaroid penutup berisi kartun */}
+      <div className="relative min-w-0">
+        <Rope />
+        <figure className="bg-white p-2 shadow-lg shadow-brown/10 rotate-2">
+          <div className="aspect-[4/5] bg-lavender grid place-items-center overflow-hidden p-2 [&>*]:!w-full [&>*]:!max-h-full [&>*]:!object-contain">
+            <Character who="judy" />
+          </div>
+          <figcaption className="font-hand text-lg pt-2 text-center">to be continued... ♥</figcaption>
+        </figure>
+      </div>
+    </div>
     <dialog ref={dialog} className="m-auto w-[min(92vw,36rem)] bg-white text-brown p-4 backdrop:bg-brown/80">
       <button onClick={() => dialog.current?.close()} aria-label="Close" className="block ml-auto mb-2"><X /></button>
       <Photo key={m.image} src={m.image} alt={m.caption} className="w-full h-[55vh] !object-contain" />

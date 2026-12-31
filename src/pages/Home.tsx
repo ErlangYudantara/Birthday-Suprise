@@ -4,7 +4,6 @@ import Character from '../components/CharacterDecoration'
 import { personal } from '../data/personal'
 import NetBackground from '../components/NetBackground'
 import Highlight from '../components/Highlight'
-import Features from '../components/Features'
 
 export default function Home() {
   return (
@@ -30,7 +29,6 @@ export default function Home() {
           </div>
         </div>
       </NetBackground>
-      <Features />
     </>
   )
 }

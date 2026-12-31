@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import PhotoCard from '../components/PhotoCard'
 import Character from '../components/CharacterDecoration'
 import { personal } from '../data/personal'
@@ -28,18 +29,28 @@ const socials = [
 const card = 'rounded-3xl border border-white/70 bg-white/55 p-6 md:p-8 shadow-sm'
 const label = 'text-sm font-semibold uppercase tracking-widest text-[#8a5a80]'
 
+const tabs = ['About you', 'Special', 'Moments', 'For you']
+
 export default function About() {
+  const [tab, setTab] = useState(0)
   return <div className="grid lg:grid-cols-[2fr_1fr] gap-5 items-start">
     <div className="grid gap-5 min-w-0">
       {/* kartu besar: foto dan cerita */}
-      <article className={`${card} grid md:grid-cols-[2fr_3fr] gap-8`}>
-        <PhotoCard src={personal.photo} caption={personal.name} className="-rotate-2 self-start" />
-        <section>
-          <h1>About you</h1><p className="text-lg mb-8">{personal.intro}</p>
-          <h2>Why you’re special</h2><p className="mb-8">{personal.story}</p>
-          <h2>Our moments</h2>
-          <ol className="border-l-2 border-nick pl-6 mb-8">{personal.timeline.map((t, i) => <li key={i} className="mb-5"><span className="font-hand text-xl">{t.date}</span><br />{t.title}</li>)}</ol>
-          <p className="font-hand text-3xl">{personal.message}</p>
+      <article className={`${card} grid md:grid-cols-[2fr_3fr] gap-6 md:gap-8 items-center`}>
+        <PhotoCard src={personal.photo} caption={personal.name} className="-rotate-2 w-full max-w-64 mx-auto" />
+        <section className="min-w-0">
+          <h1 className="!text-4xl md:!text-5xl !mb-4">About you</h1>
+          {/* tombol pilihan, supaya cerita tidak memanjang ke bawah */}
+          <div className="flex flex-wrap gap-2 mb-4">
+            {tabs.map((name, i) => <button key={name} onClick={() => setTab(i)} aria-pressed={tab === i}
+              className={`rounded-full px-4 py-1.5 text-sm cursor-pointer transition ${tab === i ? 'bg-[#d1549e] text-white' : 'bg-white/80 text-[#7a3b78] hover:bg-white'}`}>{name}</button>)}
+          </div>
+          <div key={tab} className="h-64 overflow-y-auto pr-2 leading-relaxed">
+            {tab === 0 && <p>{personal.intro}</p>}
+            {tab === 1 && <><h2 className="!text-2xl !mb-2">Why you’re special</h2><p>{personal.story}</p></>}
+            {tab === 2 && <ol className="border-l-2 border-nick pl-6">{personal.timeline.map((t, i) => <li key={i} className="mb-4"><span className="font-hand text-xl">{t.date}</span><br />{t.title}</li>)}</ol>}
+            {tab === 3 && <p className="font-hand text-3xl">{personal.message}</p>}
+          </div>
         </section>
       </article>
 

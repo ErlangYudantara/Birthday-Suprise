@@ -1,7 +1,8 @@
-import { useState } from 'react'
-import PhotoCard from '../components/PhotoCard'
+import { useEffect, useState } from 'react'
+import { Photo } from '../components/PhotoCard'
 import Character from '../components/CharacterDecoration'
 import { personal } from '../data/personal'
+import { images } from '../data/images'
 import { ArrowUpRight, createLucideIcon } from 'lucide-react'
 
 const SPOTIFY_ID = '1wb4P4F0sxAQ2KXrRvsx6n'
@@ -29,6 +30,32 @@ const socials = [
 const card = 'rounded-3xl border border-white/70 bg-white/55 p-6 md:p-8 shadow-sm'
 const label = 'text-sm font-semibold uppercase tracking-widest text-[#8a5a80]'
 
+// foto yang bergantian. Ubah angkanya untuk menambah atau mengurangi
+const photos = [personal.photo, ...images.memories.slice(0, 6)]
+
+function Slideshow() {
+  const [index, setIndex] = useState(0)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setTimeout(() => setIndex(i => (i + 1) % photos.length), 3500) // 3500 = 3,5 detik
+    return () => window.clearTimeout(timer)
+  }, [index])
+
+  return <figure className="bg-white p-3 shadow-lg shadow-brown/10 -rotate-2 w-full max-w-64 mx-auto">
+    <button type="button" onClick={() => setIndex((index + 1) % photos.length)} aria-label="Foto berikutnya" className="relative block w-full aspect-[4/5] cursor-pointer">
+      {photos.map((src, i) => <span key={i} aria-hidden={i !== index} className={`absolute inset-0 transition-opacity duration-700 ${i === index ? 'opacity-100' : 'opacity-0'}`}>
+        <Photo src={src} alt={personal.name} className="h-full w-full" />
+      </span>)}
+    </button>
+    <figcaption className="font-hand text-2xl pt-3">{personal.name}</figcaption>
+    <div className="flex justify-center gap-1.5 pt-2">
+      {photos.map((_, i) => <button key={i} type="button" onClick={() => setIndex(i)} aria-label={`Foto ${i + 1}`}
+        className={`h-2 rounded-full cursor-pointer transition-all ${i === index ? 'w-5 bg-[#d1549e]' : 'w-2 bg-[#d1549e]/30'}`} />)}
+    </div>
+  </figure>
+}
+
 const tabs = ['About you', 'Special', 'Moments', 'For you']
 
 export default function About() {
@@ -37,7 +64,7 @@ export default function About() {
     <div className="grid gap-5 min-w-0">
       {/* kartu besar: foto dan cerita */}
       <article className={`${card} grid md:grid-cols-[2fr_3fr] gap-6 md:gap-8 items-center`}>
-        <PhotoCard src={personal.photo} caption={personal.name} className="-rotate-2 w-full max-w-64 mx-auto" />
+        <Slideshow />
         <section className="min-w-0">
           <h1 className="!text-4xl md:!text-5xl !mb-4">About you</h1>
           {/* tombol pilihan, supaya cerita tidak memanjang ke bawah */}

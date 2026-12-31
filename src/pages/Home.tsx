@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom'
-import PhotoCard from '../components/PhotoCard'
+import SlidePhoto from '../components/SlidePhoto'
 import Character from '../components/CharacterDecoration'
 import { personal } from '../data/personal'
+import { images } from '../data/images'
 import NetBackground from '../components/NetBackground'
 import Highlight from '../components/Highlight'
+
+// foto yang bergantian di Home
+const herPhotos = [personal.photo, ...images.memories.slice(0, 6)] // foto dia
+const ourPhotos = [personal.smallPhoto, ...images.memories.slice(6)] // foto berdua
 
 export default function Home() {
   return (
@@ -23,8 +28,8 @@ export default function Home() {
           </section>
           <div className="order-first md:order-none relative md:pb-12 w-full max-w-md justify-self-center md:max-w-[max(16rem,calc((100vh_-_15rem)*0.8))]">
             <div className="absolute z-10 -top-4 left-1/3 w-24 h-8 bg-blush/70 rotate-3" />
-            <PhotoCard src={personal.photo} caption="the one I love most" ratio="aspect-square md:aspect-[4/5]" className="-rotate-2 w-[84%] mx-auto md:mx-0 md:w-[88%]" />
-            <PhotoCard src={personal.smallPhoto} caption="that day, remember?" ratio="aspect-square" className="hidden md:block absolute bottom-0 right-0 w-2/5 rotate-6" />
+            <SlidePhoto photos={herPhotos} caption="the one I love most" ratio="aspect-square md:aspect-[4/5]" className="-rotate-2 w-[84%] mx-auto md:mx-0 md:w-[88%]" />
+            <SlidePhoto photos={ourPhotos} delay={4500} caption="that day, remember?" ratio="aspect-square" className="hidden md:block absolute bottom-0 right-0 w-2/5 rotate-6" />
             <div className="md:hidden absolute -bottom-6 right-0 [&>*]:!w-24"><Character who="lotso" /></div>
           </div>
         </div>

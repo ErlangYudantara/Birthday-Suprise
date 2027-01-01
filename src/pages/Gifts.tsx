@@ -2,8 +2,12 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import GiftBox3D from '../components/GiftBox3D'
+import Character from '../components/CharacterDecoration'
 import { Photo } from '../components/PhotoCard'
 import { gifts } from '../data/gifts'
+
+// Ganti dengan ucapanmu sendiri
+const UCAPAN = 'Selamat ulang tahun, sayang. Ada beberapa kado kecil buat kamu. Buka satu-satu, ya.'
 
 export default function Gifts() {
   const [i, setI] = useState(0)
@@ -26,8 +30,13 @@ export default function Gifts() {
     setOpened(next)
     try { localStorage.setItem('gifts-3d', JSON.stringify(next)) } catch { /* abaikan */ }
   }
-  return <div className="text-center">
-    <h1>Little gifts</h1>
+  return <div className="grid md:grid-cols-2 gap-8 items-center text-center">
+    <section className="min-w-0">
+      <h1>Little gifts</h1>
+      <p className="font-hand text-2xl md:text-3xl bg-white/80 rounded-3xl p-6 max-w-sm mx-auto mb-4 shadow-lg shadow-brown/10">{UCAPAN}</p>
+      <Character who="lotso" className="mx-auto md:!w-56" />
+    </section>
+    <section className="min-w-0">
     <p>Buka kadonya, lalu geser ke kado berikutnya.</p>
     <div className="overflow-hidden mt-4">
       <motion.div className="flex items-start" animate={{ x: `-${i * 100}%` }} transition={{ type: 'tween' }}
@@ -51,5 +60,6 @@ export default function Gifts() {
       <span>{i + 1} / {gifts.length}</span>
       <button onClick={() => go(i + 1)} disabled={i === gifts.length - 1} aria-label="Kado berikutnya" className="p-2 cursor-pointer disabled:opacity-30"><ChevronRight /></button>
     </div>
+    </section>
   </div>
 }

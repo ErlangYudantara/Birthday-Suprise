@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, MotionConfig } from 'framer-motion'
-import { Gift as Box, Lock, X } from 'lucide-react'
+import { Lock, X } from 'lucide-react'
 import type { Gift } from '../data/gifts'
 import { Photo } from './PhotoCard'
 import { BIRTHDAY, specialTimes } from '../data/unlock'
@@ -16,7 +16,8 @@ function countdown(ms: number) {
   return days > 0 ? `${days} hari ${clock}` : clock
 }
 
-const colors = ['bg-blush', 'bg-nick/40', 'bg-lavender', 'bg-mint']
+// warna kado, urut sesuai id
+const colors = ['bg-[#d9a0d0]', 'bg-[#e9a370]', 'bg-[#dcd4f2]', 'bg-[#d98fa6]']
 
 // hati yang menyebar saat hadiah dibuka
 const hearts = Array.from({ length: 14 }, (_, i) => {
@@ -45,7 +46,7 @@ function OpeningBox() {
   </div>
 }
 
-export default function GiftCard({ gift, opened, onOpen }: { gift: Gift; opened: boolean; onOpen: () => void }) {
+export default function GiftCard({ gift, opened, onOpen, className = '' }: { gift: Gift; opened: boolean; onOpen: () => void; className?: string }) {
   const [show, setShow] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => { if (show) dialog.current?.showModal() }, [show])
@@ -64,18 +65,33 @@ export default function GiftCard({ gift, opened, onOpen }: { gift: Gift; opened:
 
   const press = () => { if (!opened) onOpen(); setShow(true) }
 
-  return <div className={`${colors[(gift.id - 1) % 4]} rounded-lg p-8 text-center`}>
-    <h2>{gift.title}</h2>
-    {locked
-      ? <div>
-          <Lock size={64} strokeWidth={1} className="mx-auto mb-3" />
-          <p>Bisa dibuka {unlockAt.toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' })}</p>
-          <p className="font-hand text-2xl tabular-nums">{countdown(unlockAt.getTime() - now)}</p>
-        </div>
-      : <motion.button whileHover={{ rotate: [0, -6, 6, 0] }} whileTap={{ scale: 0.9 }} onClick={press} className="cursor-pointer">
-        <Box size={80} strokeWidth={1} className="mx-auto mb-3" />
-        {opened ? 'Lihat hadiah lagi' : 'Open gift'}
-      </motion.button>}
+  const color = colors[(gift.id - 1) % colors.length]
+  const date = unlockAt.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+
+  return <div className={`grid min-h-52 min-w-0 ${className}`}>
+    {opened && !locked
+      // sudah dibuka: jadi selembar kertas
+      ? <motion.button type="button" onClick={press} initial={{ opacity: 0, rotate: -3, y: 20 }} animate={{ opacity: 1, rotate: 0, y: 0 }}
+          className="flex flex-col bg-white p-6 text-left shadow-lg shadow-brown/10 cursor-pointer">
+          <span className="self-end font-hand text-xl text-[#d98fa6]">opened</span>
+          <span className="font-serif text-2xl">{gift.title}</span>
+          <span className="mt-3 line-clamp-5">{gift.text}</span>
+          <span className="mt-auto pt-4 font-hand text-xl">read it again anytime</span>
+        </motion.button>
+      // belum dibuka: kotak kado berpita
+      : <motion.button type="button" onClick={press} disabled={locked}
+          whileHover={locked ? undefined : { y: -6, rotate: -1 }} whileTap={locked ? undefined : { scale: 0.97 }}
+          className={`relative flex flex-col justify-end overflow-hidden p-4 text-left shadow-lg shadow-brown/10 ${color} ${locked ? 'cursor-default' : 'cursor-pointer'}`}>
+          <span aria-hidden className="absolute inset-y-0 right-[24%] w-4 bg-white" />
+          <span aria-hidden className="absolute inset-x-0 top-[32%] h-4 bg-white" />
+          <span className="relative font-serif text-2xl">{gift.title}</span>
+          {locked
+            ? <span className="relative mt-1 flex flex-wrap items-center gap-x-2 text-sm">
+                <Lock size={14} /> {date}
+                <span className="w-full tabular-nums">{countdown(unlockAt.getTime() - now)}</span>
+              </span>
+            : <span className="relative font-hand text-xl">tap to open</span>}
+        </motion.button>}
 
     {show && <MotionConfig reducedMotion="user">
       <dialog ref={dialog} onClose={() => setShow(false)}

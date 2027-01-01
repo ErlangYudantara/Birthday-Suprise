@@ -11,7 +11,7 @@ const sides = (w: number, h: number, color: string) => [0, 90, 180, 270].map(a =
 
 export default function GiftBox3D({ index, opening, onOpen }: { index: number; opening: boolean; onOpen: () => void }) {
   const color = colors[index % colors.length]
-  return <button onClick={onOpen} disabled={opening} aria-label={`Buka kado ${index + 1}`} className="block mx-auto w-64 h-72 cursor-pointer" style={{ perspective: 800 }}>
+  return <button onClick={onOpen} disabled={opening} aria-label={`Buka kado ${index + 1}`} className="block mx-auto w-64 h-80 cursor-pointer" style={{ perspective: 800 }}>
     <div className="relative w-40 h-40 mx-auto mt-16" style={{ ...three, transform: 'rotateX(-22deg) rotateY(-35deg)' }}>
       <div className="absolute inset-0" style={three}>{sides(160, 160, color)}</div>
       <motion.div className="absolute left-0 top-0 w-40 h-10" style={three} initial={false}

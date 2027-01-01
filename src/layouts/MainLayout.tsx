@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { motion, MotionConfig } from 'framer-motion'
 import Decorations from '../components/Decorations'
+import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
 import MusicPlayer from '../components/MusicPlayer'
 import Home from '../pages/Home'
@@ -42,6 +43,7 @@ export default function MainLayout() {
             <Page />
           </motion.section>)}
       </main>
+      <Footer />
     </div>
     <MusicPlayer />
     <Decorations />

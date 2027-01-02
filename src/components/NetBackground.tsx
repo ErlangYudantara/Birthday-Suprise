@@ -1,45 +1,28 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { ReactNode, useEffect, useRef } from 'react'
 import * as THREE from 'three'
-import vantaNet from 'vanta/dist/vanta.net.min'
+import NET from 'vanta/dist/vanta.net.min'
 
-// Vite kadang membungkus Vanta dalam properti "default"
-const NET = ((vantaNet as unknown as { default?: typeof vantaNet }).default ?? vantaNet)
-
-export default function NetBackground({ children }: { children: ReactNode }) {
+export default function NetBackground({ children }: { children?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
-
   useEffect(() => {
-    if (!ref.current) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const mobile = window.innerWidth < 768
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const small = innerWidth < 768
     let effect: { destroy: () => void } | undefined
     try {
       effect = NET({
-        el: ref.current,
-        THREE,
-        color: 0xa855c7, // warna jaring (ungu Lotso)
-        backgroundColor: 0xf8dcea, // warna latar (pink)
-        points: mobile ? 6 : 9,
-        maxDistance: mobile ? 18 : 22,
-        spacing: mobile ? 20 : 18,
-        mouseControls: true,
-        touchControls: false,
+        el: ref.current, THREE,
+        color: 0xb56aa8, backgroundColor: 0xf6e1ec,
+        points: small ? 6 : 9, maxDistance: 21, spacing: 18,
+        mouseControls: true, touchControls: false,
       })
-    } catch (err) {
-      console.warn('Vanta gagal dimuat:', err)
-      // latar biasa tetap tampil
-    }
+    } catch { /* tanpa WebGL: latar biasa saja */ }
     return () => effect?.destroy()
   }, [])
-
-  return (
-    <div className="relative isolate">
-      <div
-        ref={ref}
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-3xl opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_100%)]"
-      />
-      {children}
-    </div>
-  )
+  return <div className="relative isolate">
+  <div aria-hidden className="pointer-events-none absolute -z-10 -top-8 -bottom-8 left-1/2 -translate-x-1/2 w-screen opacity-60 [mask-image:radial-gradient(closest-side,black_35%,transparent)]">
+    {/* Vanta mengubah posisi elemennya, jadi dipasang di elemen dalam */}
+    <div ref={ref} className="w-full h-full" />
+  </div>
+  {children}
+  </div>
 }

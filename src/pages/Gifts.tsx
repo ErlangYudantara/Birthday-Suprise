@@ -30,18 +30,19 @@ export default function Gifts() {
     setOpened(next)
     try { localStorage.setItem('gifts-3d', JSON.stringify(next)) } catch { /* abaikan */ }
   }
-  return <div className="grid md:grid-cols-2 gap-8 items-center text-center">
-    <section className="min-w-0">
-      <h1>Little gifts</h1>
-      <p className="font-hand text-2xl md:text-3xl bg-white/80 rounded-3xl p-6 max-w-sm mx-auto mb-4 shadow-lg shadow-brown/10">{UCAPAN}</p>
-      <Character who="lotso" className="mx-auto md:!w-56" />
+  return <div className="text-center">
+    <h1 className="!text-5xl !mb-2">Little gifts</h1>
+    <p className="mb-5">Buka kadonya, lalu geser ke kado berikutnya.</p>
+    <div className="grid md:grid-cols-2 gap-5 items-stretch">
+    <section className="min-w-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-white/70 bg-white/40 p-5">
+      <p className="font-hand text-2xl md:text-3xl bg-white/80 rounded-3xl p-5 max-w-sm shadow-lg shadow-brown/10">{UCAPAN}</p>
+      <Character who="lotso" className="!w-40 md:!w-48" />
     </section>
-    <section className="min-w-0">
-    <p>Buka kadonya, lalu geser ke kado berikutnya.</p>
-    <div className="overflow-hidden mt-4">
+    <section className="min-w-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-white/70 bg-white/40 p-5">
+    <div className="overflow-hidden w-full">
       <motion.div className="flex items-start" animate={{ x: `-${i * 100}%` }} transition={{ type: 'tween' }}
         onPanEnd={(_, info) => { if (Math.abs(info.offset.x) > 60) go(i + (info.offset.x < 0 ? 1 : -1)) }} style={{ touchAction: 'pan-y' }}>
-        {gifts.map((g, n) => <div key={g.id} className="w-full shrink-0 px-3 pb-4" ref={el => { if (el) el.inert = n !== i }}>
+        {gifts.map((g, n) => <div key={g.id} className="w-full shrink-0 h-[23rem] overflow-y-auto px-3" ref={el => { if (el) el.inert = n !== i }}>
           <p className="font-hand text-3xl">Kado {n + 1}</p>
           {opened.includes(g.id)
             ? <motion.article initial={{ opacity: 0, scale: 0.5, y: 60 }} animate={{ opacity: 1, scale: 1, y: 0 }} className="max-w-md mx-auto mt-4 bg-white rounded-2xl p-8 shadow-lg shadow-brown/10">
@@ -61,5 +62,6 @@ export default function Gifts() {
       <button onClick={() => go(i + 1)} disabled={i === gifts.length - 1} aria-label="Kado berikutnya" className="p-2 cursor-pointer disabled:opacity-30"><ChevronRight /></button>
     </div>
     </section>
+    </div>
   </div>
 }
